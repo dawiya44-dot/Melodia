@@ -1,0 +1,372 @@
+package com.dawiya.melodia.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBackIosNew
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import com.dawiya.melodia.player.PlayerState
+import com.dawiya.melodia.player.PlayerViewModel
+import com.dawiya.melodia.ui.theme.*
+
+@Composable
+fun NowPlayingScreen(
+    playerViewModel: PlayerViewModel,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val state by playerViewModel.playerState.collectAsStateWithLifecycle()
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        MelodiaPurpleDark.copy(alpha = 0.95f),
+                        MelodiaBackground.copy(alpha = 0.95f),
+                        MelodiaBackground
+                    )
+                )
+            )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 28.dp)
+                .padding(top = 48.dp, bottom = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            NowPlayingTopBar(onBack = onBack)
+
+            Spacer(modifier = Modifier.weight(0.5f))
+
+            AlbumArtLarge(artworkUrl = state.currentSong?.artworkUrl100)
+
+            Spacer(modifier = Modifier.weight(0.6f))
+
+            SongInfo(state = state)
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            if (state.error != null) {
+                ErrorBanner(message = state.error!!)
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            PlayerProgress(
+                positionMs = state.currentPositionMs,
+                durationMs = state.durationMs,
+                onSeek = { playerViewModel.seekTo(it) }
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            PlayerControls(
+                isPlaying = state.isPlaying,
+                isLoading = state.isLoading,
+                hasError = state.error != null,
+                hasPrevious = state.hasPrevious,
+                hasNext = state.hasNext,
+                onPlayPause = { playerViewModel.togglePlayPause() },
+                onPrevious = { playerViewModel.playPrevious() },
+                onNext = { playerViewModel.playNext() }
+            )
+
+            Spacer(modifier = Modifier.weight(0.3f))
+
+            if (state.queue.size > 1) {
+                Text(
+                    text = "${state.queueIndex + 1} / ${state.queue.size}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MelodiaSubtitle,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun NowPlayingTopBar(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = onBack) {
+            Icon(
+                imageVector = Icons.Default.ArrowBackIosNew,
+                contentDescription = "Kembali",
+                tint = Color.White
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "NOW PLAYING",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    letterSpacing = 2.sp,
+                    fontWeight = FontWeight.SemiBold
+                ),
+                color = MelodiaLightGrey
+            )
+        }
+        // Spacer untuk balance
+        Spacer(modifier = Modifier.size(48.dp))
+    }
+}
+
+@Composable
+private fun AlbumArtLarge(artworkUrl: String?) {
+    // Naikkan resolusi: ganti 100x100bb → 600x600bb
+    val highResUrl = artworkUrl
+        ?.replace("100x100bb", "600x600bb")
+        ?.replace("60x60bb", "600x600bb")
+
+    var isLoading by remember(highResUrl) { mutableStateOf(true) }
+    var isError by remember(highResUrl) { mutableStateOf(false) }
+
+    Box(
+        modifier = Modifier
+            .size(300.dp)
+            .shadow(elevation = 32.dp, shape = RoundedCornerShape(20.dp), ambientColor = MelodiaPurple.copy(alpha = 0.4f))
+            .clip(RoundedCornerShape(20.dp))
+            .background(MelodiaSurfaceVariant),
+        contentAlignment = Alignment.Center
+    ) {
+        if (!highResUrl.isNullOrBlank() && !isError) {
+            AsyncImage(
+                model = highResUrl,
+                contentDescription = "Album Art",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+                onLoading = { isLoading = true; isError = false },
+                onSuccess = { isLoading = false; isError = false },
+                onError = { isLoading = false; isError = true }
+            )
+            if (isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize().background(MelodiaSurfaceVariant),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(
+                        color = MelodiaPurple,
+                        modifier = Modifier.size(40.dp),
+                        strokeWidth = 3.dp
+                    )
+                }
+            }
+        } else {
+            Icon(
+                imageVector = Icons.Default.MusicNote,
+                contentDescription = null,
+                tint = MelodiaSubtitle,
+                modifier = Modifier.size(80.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SongInfo(state: PlayerState) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.Start
+    ) {
+        Text(
+            text = state.currentSong?.trackName ?: "Tidak ada lagu",
+            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            color = Color.White,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = state.currentSong?.artistName ?: "—",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MelodiaLightGrey,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (!state.currentSong?.collectionName.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = state.currentSong?.collectionName ?: "",
+                style = MaterialTheme.typography.bodySmall,
+                color = MelodiaSubtitle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun ErrorBanner(message: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp),
+        color = MelodiaError.copy(alpha = 0.15f)
+    ) {
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodySmall,
+            color = MelodiaError,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        )
+    }
+}
+
+@Composable
+private fun PlayerProgress(
+    positionMs: Long,
+    durationMs: Long,
+    onSeek: (Long) -> Unit
+) {
+    val progress = if (durationMs > 0) positionMs.toFloat() / durationMs.toFloat() else 0f
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Slider(
+            value = progress,
+            onValueChange = { fraction ->
+                if (durationMs > 0) onSeek((fraction * durationMs).toLong())
+            },
+            colors = SliderDefaults.colors(
+                thumbColor = Color.White,
+                activeTrackColor = MelodiaPurple,
+                inactiveTrackColor = MelodiaGrey
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = formatDuration(positionMs),
+                style = MaterialTheme.typography.labelSmall,
+                color = MelodiaSubtitle
+            )
+            Text(
+                text = formatDuration(durationMs),
+                style = MaterialTheme.typography.labelSmall,
+                color = MelodiaSubtitle
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlayerControls(
+    isPlaying: Boolean,
+    isLoading: Boolean,
+    hasError: Boolean,
+    hasPrevious: Boolean,
+    hasNext: Boolean,
+    onPlayPause: () -> Unit,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // ── Previous ──────────────────────────────────────────────────────────
+        IconButton(
+            onClick = onPrevious,
+            enabled = hasPrevious || isPlaying, // allow restart even at index 0
+            modifier = Modifier.size(56.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.SkipPrevious,
+                contentDescription = "Previous",
+                tint = if (hasPrevious || isPlaying) Color.White else MelodiaGrey,
+                modifier = Modifier.size(36.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.width(20.dp))
+
+        // ── Play / Pause ──────────────────────────────────────────────────────
+        Box(
+            modifier = Modifier
+                .size(72.dp)
+                .clip(CircleShape)
+                .background(
+                    if (hasError) MelodiaGrey else MelodiaPurple
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (isLoading) {
+                CircularProgressIndicator(
+                    color = Color.White,
+                    modifier = Modifier.size(32.dp),
+                    strokeWidth = 3.dp
+                )
+            } else {
+                IconButton(
+                    onClick = onPlayPause,
+                    enabled = !hasError,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Icon(
+                        imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        tint = Color.White,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.width(20.dp))
+
+        // ── Next ──────────────────────────────────────────────────────────────
+        IconButton(
+            onClick = onNext,
+            enabled = hasNext,
+            modifier = Modifier.size(56.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.SkipNext,
+                contentDescription = "Next",
+                tint = if (hasNext) Color.White else MelodiaGrey,
+                modifier = Modifier.size(36.dp)
+            )
+        }
+    }
+}
+
+/** Format ms ke mm:ss */
+fun formatDuration(ms: Long): String {
+    if (ms <= 0L) return "0:00"
+    val totalSeconds = ms / 1000
+    val minutes = totalSeconds / 60
+    val seconds = totalSeconds % 60
+    return "$minutes:${seconds.toString().padStart(2, '0')}"
+}
