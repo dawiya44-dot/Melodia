@@ -3,9 +3,6 @@ package com.dawiya.melodia.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -21,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -81,7 +79,9 @@ fun SearchScreen(
             text = "Cari",
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
             color = Color.White,
-            modifier = Modifier.padding(start = 16.dp, top = 56.dp, bottom = 16.dp, end = 16.dp)
+            modifier = Modifier
+                .statusBarsPadding()
+                .padding(start = 16.dp, top = 8.dp, bottom = 16.dp, end = 16.dp)
         )
 
         // ── Search Bar ────────────────────────────────────────────────────────
@@ -299,23 +299,31 @@ private fun SearchErrorView(message: String, onRetry: () -> Unit) {
 
 @Composable
 private fun BrowseCategoriesView(onCategoryClick: (String) -> Unit) {
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val columns = if (isLandscape) 3 else 2
+
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item { SectionHeader(title = "Jelajahi Kategori", actionLabel = "") }
-        item {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = Modifier.fillMaxWidth().height(500.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                userScrollEnabled = false
+        items(
+            DummyData.categories.chunked(columns)
+        ) { rowItems ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(DummyData.categories) { category ->
+                rowItems.forEach { category ->
                     CategoryCard(
                         category = category,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(1f),
                         onClick = { onCategoryClick(it.name) }
                     )
+                }
+                // Tambah spacer kalau baris tidak penuh
+                repeat(columns - rowItems.size) {
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }

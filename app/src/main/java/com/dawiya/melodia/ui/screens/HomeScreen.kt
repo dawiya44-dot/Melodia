@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,8 @@ fun HomeScreen(
     val isLoading by homeViewModel.isLoading.collectAsStateWithLifecycle()
 
     val displayedPlaylists = DummyData.playlists
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
     LazyColumn(
         modifier = modifier
@@ -268,6 +271,9 @@ private fun HomeHeader(
     onNotificationClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {}
 ) {
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -283,8 +289,10 @@ private fun HomeHeader(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .padding(horizontal = 16.dp)
-                .padding(top = 48.dp, bottom = 20.dp)
+                .padding(bottom = if (isLandscape) 8.dp else 20.dp)
+                .padding(top = if (isLandscape) 4.dp else 8.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -338,19 +346,21 @@ private fun HomeHeader(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(20.dp))
-            Text(
-                text = "Selamat datang,",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MelodiaLightGrey
-            )
-            Text(
-                text = "Pengguna Melodia 👋",
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
+            if (!isLandscape) {
+                Spacer(modifier = Modifier.height(20.dp))
+                Text(
+                    text = "Selamat datang,",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MelodiaLightGrey
                 )
-            )
+                Text(
+                    text = "Pengguna Melodia 👋",
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                )
+            }
         }
     }
 }
