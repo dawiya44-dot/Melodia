@@ -20,11 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.dawiya.melodia.R
 import com.dawiya.melodia.data.DummyData
 import com.dawiya.melodia.data.local.entity.PlaylistEntity
 import com.dawiya.melodia.data.remote.ItunesSong
@@ -51,6 +53,7 @@ fun SearchScreen(
     val favoriteIds by libraryViewModel.favoriteIds.collectAsStateWithLifecycle()
     val playlists by libraryViewModel.playlists.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
+    val colors = melodiaColors
 
     // State untuk dialog "Tambah ke Playlist"
     var songToAddToPlaylist by remember { mutableStateOf<ItunesSong?>(null) }
@@ -72,13 +75,13 @@ fun SearchScreen(
     }
 
     Column(
-        modifier = modifier.fillMaxSize().background(MelodiaBackground)
+        modifier = modifier.fillMaxSize().background(colors.background)
     ) {
         // ── Title ─────────────────────────────────────────────────────────────
         Text(
-            text = "Cari",
+            text = stringResource(R.string.search_title),
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
-            color = Color.White,
+            color = colors.onSurface,
             modifier = Modifier
                 .statusBarsPadding()
                 .padding(start = 16.dp, top = 8.dp, bottom = 16.dp, end = 16.dp)
@@ -89,12 +92,12 @@ fun SearchScreen(
             value = query,
             onValueChange = { viewModel.onQueryChange(it) },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            placeholder = { Text("Ketik nama lagu atau penyanyi…", color = MelodiaSubtitle) },
+            placeholder = { Text(stringResource(R.string.search_placeholder), color = colors.subtitle) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
-                    contentDescription = "Search",
-                    tint = if (uiState is SearchUiState.Loading) MelodiaPurple else MelodiaSubtitle
+                    contentDescription = stringResource(R.string.search_title),
+                    tint = if (uiState is SearchUiState.Loading) MelodiaPurple else colors.subtitle
                 )
             },
             singleLine = true,
@@ -105,15 +108,15 @@ fun SearchScreen(
                 focusManager.clearFocus()
             }),
             colors = TextFieldDefaults.colors(
-                focusedContainerColor = MelodiaCardBackground,
-                unfocusedContainerColor = MelodiaCardBackground,
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
+                focusedContainerColor = colors.cardBackground,
+                unfocusedContainerColor = colors.cardBackground,
+                focusedTextColor = colors.onSurface,
+                unfocusedTextColor = colors.onSurface,
                 cursorColor = MelodiaPurple,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedLeadingIconColor = MelodiaPurple,
-                unfocusedLeadingIconColor = MelodiaSubtitle
+                unfocusedLeadingIconColor = colors.subtitle
             )
         )
 
@@ -159,17 +162,18 @@ private fun AddToPlaylistDialog(
 ) {
     var newPlaylistName by remember { mutableStateOf("") }
     var showCreateField by remember { mutableStateOf(false) }
+    val colors = melodiaColors
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = MelodiaSurfaceVariant,
-        title = { Text("Tambah ke Playlist", color = Color.White, fontWeight = FontWeight.Bold) },
+        containerColor = colors.surfaceVariant,
+        title = { Text(stringResource(R.string.search_add_to_playlist), color = colors.onSurface, fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Text(
-                    text = "\"${song.trackName ?: "Lagu"}\"",
+                    text = "\"${song.trackName ?: stringResource(R.string.song_fallback)}\"",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MelodiaSubtitle
+                    color = colors.subtitle
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 if (playlists.isNotEmpty()) {
@@ -180,23 +184,23 @@ private fun AddToPlaylistDialog(
                         ) {
                             Icon(imageVector = Icons.Default.PlaylistAdd, contentDescription = null, tint = MelodiaPurple)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(playlist.name, color = Color.White, modifier = Modifier.weight(1f))
+                            Text(playlist.name, color = colors.onSurface, modifier = Modifier.weight(1f))
                         }
                     }
-                    HorizontalDivider(color = MelodiaGrey.copy(alpha = 0.3f))
+                    HorizontalDivider(color = colors.grey.copy(alpha = 0.3f))
                     Spacer(modifier = Modifier.height(8.dp))
                 }
                 if (showCreateField) {
                     OutlinedTextField(
                         value = newPlaylistName,
                         onValueChange = { newPlaylistName = it },
-                        placeholder = { Text("Nama playlist baru…", color = MelodiaSubtitle) },
+                        placeholder = { Text(stringResource(R.string.search_new_playlist_hint), color = colors.subtitle) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
+                            focusedTextColor = colors.onSurface,
+                            unfocusedTextColor = colors.onSurface,
                             focusedBorderColor = MelodiaPurple,
-                            unfocusedBorderColor = MelodiaGrey,
+                            unfocusedBorderColor = colors.grey,
                             cursorColor = MelodiaPurple
                         )
                     )
@@ -205,18 +209,18 @@ private fun AddToPlaylistDialog(
                         onClick = { if (newPlaylistName.isNotBlank()) onCreateAndAdd(newPlaylistName) },
                         enabled = newPlaylistName.isNotBlank()
                     ) {
-                        Text("Buat & Tambahkan", color = MelodiaPurple, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.search_create_and_add), color = MelodiaPurple, fontWeight = FontWeight.Bold)
                     }
                 } else {
                     TextButton(onClick = { showCreateField = true }, modifier = Modifier.fillMaxWidth()) {
-                        Text("+ Buat Playlist Baru", color = MelodiaPurpleLight)
+                        Text(stringResource(R.string.search_create_new_playlist), color = MelodiaPurpleLight)
                     }
                 }
             }
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Batal", color = MelodiaSubtitle) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.search_cancel), color = colors.subtitle) }
         }
     )
 }
@@ -225,11 +229,12 @@ private fun AddToPlaylistDialog(
 
 @Composable
 private fun SearchLoadingView() {
+    val colors = melodiaColors
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(color = MelodiaPurple, modifier = Modifier.size(48.dp), strokeWidth = 3.dp)
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Mencari lagu…", style = MaterialTheme.typography.bodyMedium, color = MelodiaSubtitle)
+            Text(stringResource(R.string.search_loading), style = MaterialTheme.typography.bodyMedium, color = colors.subtitle)
         }
     }
 }
@@ -244,12 +249,13 @@ private fun SearchResultsView(
     onToggleFavorite: (ItunesSong) -> Unit,
     onAddToPlaylist: (ItunesSong) -> Unit
 ) {
+    val colors = melodiaColors
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
             Text(
-                text = "${songs.size} lagu ditemukan",
+                text = stringResource(R.string.search_results_count, songs.size),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = colors.onSurface,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
         }
@@ -269,29 +275,31 @@ private fun SearchResultsView(
 
 @Composable
 private fun SearchEmptyView(query: String) {
+    val colors = melodiaColors
     Box(modifier = Modifier.fillMaxSize().padding(top = 60.dp), contentAlignment = Alignment.TopCenter) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("🎵", style = MaterialTheme.typography.displayMedium)
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Tidak ada hasil untuk", style = MaterialTheme.typography.bodyLarge, color = MelodiaSubtitle)
+            Text(stringResource(R.string.search_empty_prefix), style = MaterialTheme.typography.bodyLarge, color = colors.subtitle)
             Spacer(modifier = Modifier.height(4.dp))
-            Text("\"$query\"", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text("\"$query\"", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = colors.onSurface)
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Coba kata kunci lain", style = MaterialTheme.typography.bodySmall, color = MelodiaSubtitle)
+            Text(stringResource(R.string.search_empty_hint), style = MaterialTheme.typography.bodySmall, color = colors.subtitle)
         }
     }
 }
 
 @Composable
 private fun SearchErrorView(message: String, onRetry: () -> Unit) {
+    val colors = melodiaColors
     Box(modifier = Modifier.fillMaxSize().padding(top = 60.dp), contentAlignment = Alignment.TopCenter) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(imageVector = Icons.Default.WifiOff, contentDescription = null, tint = MelodiaGrey, modifier = Modifier.size(64.dp))
+            Icon(imageVector = Icons.Default.WifiOff, contentDescription = null, tint = colors.grey, modifier = Modifier.size(64.dp))
             Spacer(modifier = Modifier.height(16.dp))
-            Text(message, style = MaterialTheme.typography.bodyMedium, color = MelodiaSubtitle)
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = colors.subtitle)
             Spacer(modifier = Modifier.height(20.dp))
             Button(onClick = onRetry, colors = ButtonDefaults.buttonColors(containerColor = MelodiaPurple)) {
-                Text("Coba Lagi", color = Color.White)
+                Text(stringResource(R.string.search_retry), color = Color.White)
             }
         }
     }
@@ -304,7 +312,7 @@ private fun BrowseCategoriesView(onCategoryClick: (String) -> Unit) {
     val columns = if (isLandscape) 3 else 2
 
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-        item { SectionHeader(title = "Jelajahi Kategori", actionLabel = "") }
+        item { SectionHeader(title = stringResource(R.string.search_browse_categories), actionLabel = "") }
         items(
             DummyData.categories.chunked(columns)
         ) { rowItems ->

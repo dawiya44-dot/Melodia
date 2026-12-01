@@ -26,11 +26,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.dawiya.melodia.R
 import com.dawiya.melodia.data.DummyData
 import com.dawiya.melodia.data.Playlist
 import com.dawiya.melodia.data.remote.ItunesSong
@@ -47,8 +49,14 @@ fun HomeScreen(
     onNotificationClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {}
 ) {
-    var selectedChip by remember { mutableStateOf("Semua") }
-    val chips = listOf("Semua", "Musik", "Artis")
+    var selectedChip by remember { mutableStateOf("") }
+    selectedChip = stringResource(R.string.chip_all)
+    val colors = melodiaColors
+    val chips = listOf(
+        stringResource(R.string.chip_all),
+        stringResource(R.string.chip_music),
+        stringResource(R.string.chip_artist)
+    )
 
     val recommendedSongs by homeViewModel.recommendedSongs.collectAsStateWithLifecycle()
     val allSongs by homeViewModel.allSongs.collectAsStateWithLifecycle()
@@ -61,7 +69,7 @@ fun HomeScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(MelodiaBackground),
+            .background(colors.background),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
         // ── Header ────────────────────────────────────────────────────────────
@@ -83,7 +91,7 @@ fun HomeScreen(
 
         // ── Playlist Untukmu ──────────────────────────────────────────────────
         item {
-            SectionHeader(title = "Playlist Untukmu", onActionClick = {})
+            SectionHeader(title = stringResource(R.string.home_playlist_for_you), actionLabel = stringResource(R.string.see_all), onActionClick = {})
         }
         item {
             LazyRow(
@@ -107,9 +115,9 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Rekomendasi Untukmu",
+                    text = stringResource(R.string.home_recommendations),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = colors.onSurface
                 )
                 if (!isLoading) {
                     IconButton(
@@ -118,8 +126,8 @@ fun HomeScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh",
-                            tint = MelodiaSubtitle,
+                            contentDescription = stringResource(R.string.refresh),
+                            tint = colors.subtitle,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -143,9 +151,9 @@ fun HomeScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Memuat lagu…",
+                            text = stringResource(R.string.home_loading),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MelodiaSubtitle
+                            color = colors.subtitle
                         )
                     }
                 }
@@ -159,9 +167,9 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Tidak dapat memuat rekomendasi. Periksa koneksi internet.",
+                        text = stringResource(R.string.home_error_load),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MelodiaSubtitle,
+                        color = colors.subtitle,
                         modifier = Modifier.padding(horizontal = 32.dp)
                     )
                 }
@@ -179,7 +187,7 @@ fun HomeScreen(
         if (allSongs.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(title = "Semua Lagu", onActionClick = {})
+                SectionHeader(title = stringResource(R.string.home_all_songs), actionLabel = stringResource(R.string.see_all), onActionClick = {})
             }
             items(allSongs, key = { "all_${it.trackId}" }) { song ->
                 ItunesSongListItem(
@@ -199,6 +207,9 @@ fun ItunesSongListItem(
     song: ItunesSong,
     onClick: () -> Unit
 ) {
+    val colors = melodiaColors
+    val unknownText = stringResource(R.string.unknown)
+    val unknownArtistText = stringResource(R.string.unknown_artist)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -211,14 +222,14 @@ fun ItunesSongListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(MelodiaSurfaceVariant),
+                .background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             val artUrl = song.artworkUrl100
             if (!artUrl.isNullOrBlank()) {
                 AsyncImage(
                     model = artUrl,
-                    contentDescription = "Album Art",
+                    contentDescription = stringResource(R.string.album_art),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -226,7 +237,7 @@ fun ItunesSongListItem(
                 androidx.compose.material3.Icon(
                     imageVector = Icons.Default.MusicNote,
                     contentDescription = null,
-                    tint = MelodiaSubtitle,
+                    tint = colors.subtitle,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -236,16 +247,16 @@ fun ItunesSongListItem(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = song.trackName ?: "Unknown",
+                text = song.trackName ?: unknownText,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = Color.White,
+                color = colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = song.artistName ?: "Unknown Artist",
+                text = song.artistName ?: unknownArtistText,
                 style = MaterialTheme.typography.bodySmall,
-                color = MelodiaSubtitle,
+                color = colors.subtitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -271,6 +282,7 @@ private fun HomeHeader(
     onNotificationClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {}
 ) {
+    val colors = melodiaColors
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
@@ -281,7 +293,7 @@ private fun HomeHeader(
                 Brush.verticalGradient(
                     colors = listOf(
                         MelodiaPurpleDark.copy(alpha = 0.8f),
-                        MelodiaBackground
+                        colors.background
                     )
                 )
             )
@@ -324,7 +336,7 @@ private fun HomeHeader(
                         text = "Melodia",
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.ExtraBold,
-                            color = Color.White
+                            color = colors.onBackground
                         )
                     )
                 }
@@ -333,15 +345,15 @@ private fun HomeHeader(
                     IconButton(onClick = onNotificationClick) {
                         Icon(
                             imageVector = Icons.Default.Notifications,
-                            contentDescription = "Notifikasi",
-                            tint = MelodiaLightGrey
+                            contentDescription = stringResource(R.string.notifications_icon),
+                            tint = colors.lightGrey
                         )
                     }
                     IconButton(onClick = onSettingsClick) {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = "Pengaturan",
-                            tint = MelodiaLightGrey
+                            contentDescription = stringResource(R.string.settings_icon),
+                            tint = colors.lightGrey
                         )
                     }
                 }
@@ -349,15 +361,15 @@ private fun HomeHeader(
             if (!isLandscape) {
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
-                    text = "Selamat datang,",
+                    text = stringResource(R.string.home_greeting),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MelodiaLightGrey
+                    color = colors.lightGrey
                 )
                 Text(
-                    text = "Pengguna Melodia 👋",
+                    text = stringResource(R.string.home_user),
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = colors.onBackground
                     )
                 )
             }

@@ -21,11 +21,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.dawiya.melodia.R
 import com.dawiya.melodia.data.local.entity.PlaylistEntity
 import com.dawiya.melodia.data.local.entity.PlaylistSongEntity
 import com.dawiya.melodia.data.remote.ItunesSong
@@ -43,11 +45,12 @@ fun PlaylistDetailScreen(
 ) {
     val songs by libraryViewModel.getSongsInPlaylist(playlist.id).collectAsStateWithLifecycle(emptyList())
     val playerState by playerViewModel.playerState.collectAsStateWithLifecycle()
+    val colors = melodiaColors
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MelodiaBackground)
+            .background(colors.background)
     ) {
         // ── Top Bar ───────────────────────────────────────────────────────────
         Row(
@@ -59,13 +62,13 @@ fun PlaylistDetailScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(imageVector = Icons.Default.ArrowBackIosNew, contentDescription = "Kembali", tint = Color.White)
+                Icon(imageVector = Icons.Default.ArrowBackIosNew, contentDescription = stringResource(R.string.back), tint = Color.White)
             }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = playlist.name,
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = colors.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -84,19 +87,19 @@ fun PlaylistDetailScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(imageVector = Icons.Default.MusicNote, contentDescription = null, tint = MelodiaGrey, modifier = Modifier.size(64.dp))
+                    Icon(imageVector = Icons.Default.MusicNote, contentDescription = null, tint = colors.grey, modifier = Modifier.size(64.dp))
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text("Playlist masih kosong", style = MaterialTheme.typography.bodyLarge, color = MelodiaSubtitle)
-                    Text("Tambahkan lagu dari hasil pencarian", style = MaterialTheme.typography.bodySmall, color = MelodiaGrey)
+                    Text(stringResource(R.string.playlist_empty), style = MaterialTheme.typography.bodyLarge, color = colors.subtitle)
+                    Text(stringResource(R.string.playlist_empty_hint), style = MaterialTheme.typography.bodySmall, color = colors.grey)
                 }
             }
         } else {
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
                 item {
                     Text(
-                        text = "${songs.size} lagu",
+                        text = stringResource(R.string.library_songs_count, songs.size),
                         style = MaterialTheme.typography.labelLarge,
-                        color = MelodiaSubtitle,
+                        color = colors.subtitle,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                     )
                 }
@@ -132,12 +135,13 @@ fun PlaylistDetailScreen(
 
 @Composable
 private fun PlaylistHeaderCard(playlist: PlaylistEntity, songCount: Int) {
+    val colors = melodiaColors
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Brush.linearGradient(listOf(MelodiaPurpleDark, MelodiaSurfaceVariant)))
+            .background(Brush.linearGradient(listOf(MelodiaPurpleDark, colors.surfaceVariant)))
             .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -152,9 +156,9 @@ private fun PlaylistHeaderCard(playlist: PlaylistEntity, songCount: Int) {
         }
         Spacer(modifier = Modifier.width(16.dp))
         Column {
-            Text(text = playlist.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text(text = playlist.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = colors.onSurface)
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "$songCount lagu", style = MaterialTheme.typography.bodyMedium, color = MelodiaLightGrey)
+            Text(text = stringResource(R.string.library_songs_count, songCount), style = MaterialTheme.typography.bodyMedium, color = colors.lightGrey)
         }
     }
 }
@@ -166,6 +170,8 @@ private fun PlaylistSongItem(
     onPlay: () -> Unit,
     onRemove: () -> Unit
 ) {
+    val colors = melodiaColors
+    val unknownStr = stringResource(R.string.unknown)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -175,34 +181,34 @@ private fun PlaylistSongItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            modifier = Modifier.size(52.dp).clip(RoundedCornerShape(6.dp)).background(MelodiaSurfaceVariant),
+            modifier = Modifier.size(52.dp).clip(RoundedCornerShape(6.dp)).background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             if (song.artworkUrl.isNotBlank()) {
                 AsyncImage(model = song.artworkUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else {
-                Icon(imageVector = Icons.Default.MusicNote, contentDescription = null, tint = MelodiaSubtitle, modifier = Modifier.size(24.dp))
+                Icon(imageVector = Icons.Default.MusicNote, contentDescription = null, tint = colors.subtitle, modifier = Modifier.size(24.dp))
             }
             // Playing indicator overlay
             if (isCurrentlyPlaying) {
                 Box(modifier = Modifier.fillMaxSize().background(MelodiaPurple.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-                    Icon(imageVector = Icons.Default.PlayArrow, contentDescription = "Playing", tint = Color.White, modifier = Modifier.size(24.dp))
+                    Icon(imageVector = Icons.Default.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
                 }
             }
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = song.trackName.ifBlank { "Unknown" },
+                text = song.trackName.ifBlank { unknownStr },
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = if (isCurrentlyPlaying) MelodiaPurpleLight else Color.White,
+                color = if (isCurrentlyPlaying) MelodiaPurpleLight else colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(text = song.artistName.ifBlank { "Unknown" }, style = MaterialTheme.typography.bodySmall, color = MelodiaSubtitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = song.artistName.ifBlank { unknownStr }, style = MaterialTheme.typography.bodySmall, color = colors.subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         IconButton(onClick = onRemove) {
-            Icon(imageVector = Icons.Default.Delete, contentDescription = "Hapus dari playlist", tint = MelodiaGrey, modifier = Modifier.size(20.dp))
+            Icon(imageVector = Icons.Default.Delete, contentDescription = stringResource(R.string.playlist_remove_song), tint = colors.grey, modifier = Modifier.size(20.dp))
         }
     }
 }

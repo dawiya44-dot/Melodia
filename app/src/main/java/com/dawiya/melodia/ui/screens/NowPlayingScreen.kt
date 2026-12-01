@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.dawiya.melodia.R
 import com.dawiya.melodia.player.PlayerState
 import com.dawiya.melodia.player.PlayerViewModel
 import com.dawiya.melodia.ui.theme.*
@@ -43,6 +45,7 @@ fun NowPlayingScreen(
     val state by playerViewModel.playerState.collectAsStateWithLifecycle()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val colors = melodiaColors
 
     Box(
         modifier = modifier
@@ -51,8 +54,8 @@ fun NowPlayingScreen(
                 Brush.verticalGradient(
                     colors = listOf(
                         MelodiaPurpleDark.copy(alpha = 0.95f),
-                        MelodiaBackground.copy(alpha = 0.95f),
-                        MelodiaBackground
+                        colors.background.copy(alpha = 0.95f),
+                        colors.background
                     )
                 )
             )
@@ -109,10 +112,9 @@ fun NowPlayingScreen(
                         if (state.queue.size > 1) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "${state.queueIndex + 1} / ${state.queue.size}",
+                                text = stringResource(R.string.now_playing_queue, state.queueIndex + 1, state.queue.size),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MelodiaSubtitle,
-                                textAlign = TextAlign.Center
+                                color = colors.subtitle,
                             )
                         }
                     }
@@ -168,10 +170,9 @@ fun NowPlayingScreen(
 
                 if (state.queue.size > 1) {
                     Text(
-                        text = "${state.queueIndex + 1} / ${state.queue.size}",
+                        text = stringResource(R.string.now_playing_queue, state.queueIndex + 1, state.queue.size),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MelodiaSubtitle,
-                        textAlign = TextAlign.Center
+                        color = colors.subtitle,
                     )
                 }
             }
@@ -181,6 +182,7 @@ fun NowPlayingScreen(
 
 @Composable
 private fun NowPlayingTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = melodiaColors
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
@@ -188,7 +190,7 @@ private fun NowPlayingTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) 
         IconButton(onClick = onBack) {
             Icon(
                 imageVector = Icons.Default.ArrowBackIosNew,
-                contentDescription = "Kembali",
+                contentDescription = stringResource(R.string.back),
                 tint = Color.White
             )
         }
@@ -197,12 +199,12 @@ private fun NowPlayingTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) 
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "NOW PLAYING",
+                text = stringResource(R.string.now_playing_label),
                 style = MaterialTheme.typography.labelSmall.copy(
                     letterSpacing = 2.sp,
                     fontWeight = FontWeight.SemiBold
                 ),
-                color = MelodiaLightGrey
+                color = colors.lightGrey
             )
         }
         // Spacer untuk balance
@@ -219,19 +221,20 @@ private fun AlbumArtLarge(artworkUrl: String?, size: Int = 300) {
 
     var isLoading by remember(highResUrl) { mutableStateOf(true) }
     var isError by remember(highResUrl) { mutableStateOf(false) }
+    val colors = melodiaColors
 
     Box(
         modifier = Modifier
             .size(size.dp)
             .shadow(elevation = 32.dp, shape = RoundedCornerShape(20.dp), ambientColor = MelodiaPurple.copy(alpha = 0.4f))
             .clip(RoundedCornerShape(20.dp))
-            .background(MelodiaSurfaceVariant),
+            .background(colors.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
         if (!highResUrl.isNullOrBlank() && !isError) {
             AsyncImage(
                 model = highResUrl,
-                contentDescription = "Album Art",
+                contentDescription = stringResource(R.string.album_art),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
                 onLoading = { isLoading = true; isError = false },
@@ -240,7 +243,7 @@ private fun AlbumArtLarge(artworkUrl: String?, size: Int = 300) {
             )
             if (isLoading) {
                 Box(
-                    modifier = Modifier.fillMaxSize().background(MelodiaSurfaceVariant),
+                    modifier = Modifier.fillMaxSize().background(colors.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
@@ -254,7 +257,7 @@ private fun AlbumArtLarge(artworkUrl: String?, size: Int = 300) {
             Icon(
                 imageVector = Icons.Default.MusicNote,
                 contentDescription = null,
-                tint = MelodiaSubtitle,
+                tint = colors.subtitle,
                 modifier = Modifier.size(80.dp)
             )
         }
@@ -263,14 +266,15 @@ private fun AlbumArtLarge(artworkUrl: String?, size: Int = 300) {
 
 @Composable
 private fun SongInfo(state: PlayerState) {
+    val colors = melodiaColors
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start
     ) {
         Text(
-            text = state.currentSong?.trackName ?: "Tidak ada lagu",
+            text = state.currentSong?.trackName ?: stringResource(R.string.now_playing_no_song),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            color = Color.White,
+            color = colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -278,7 +282,7 @@ private fun SongInfo(state: PlayerState) {
         Text(
             text = state.currentSong?.artistName ?: "—",
             style = MaterialTheme.typography.bodyLarge,
-            color = MelodiaLightGrey,
+            color = colors.lightGrey,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -287,7 +291,7 @@ private fun SongInfo(state: PlayerState) {
             Text(
                 text = state.currentSong?.collectionName ?: "",
                 style = MaterialTheme.typography.bodySmall,
-                color = MelodiaSubtitle,
+                color = colors.subtitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -318,6 +322,7 @@ private fun PlayerProgress(
     onSeek: (Long) -> Unit
 ) {
     val progress = if (durationMs > 0) positionMs.toFloat() / durationMs.toFloat() else 0f
+    val colors = melodiaColors
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Slider(
@@ -328,7 +333,7 @@ private fun PlayerProgress(
             colors = SliderDefaults.colors(
                 thumbColor = Color.White,
                 activeTrackColor = MelodiaPurple,
-                inactiveTrackColor = MelodiaGrey
+                inactiveTrackColor = colors.grey
             ),
             modifier = Modifier.fillMaxWidth()
         )
@@ -339,12 +344,12 @@ private fun PlayerProgress(
             Text(
                 text = formatDuration(positionMs),
                 style = MaterialTheme.typography.labelSmall,
-                color = MelodiaSubtitle
+                color = colors.subtitle
             )
             Text(
                 text = formatDuration(durationMs),
                 style = MaterialTheme.typography.labelSmall,
-                color = MelodiaSubtitle
+                color = colors.subtitle
             )
         }
     }
@@ -361,6 +366,7 @@ private fun PlayerControls(
     onPrevious: () -> Unit,
     onNext: () -> Unit
 ) {
+    val colors = melodiaColors
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
@@ -374,8 +380,8 @@ private fun PlayerControls(
         ) {
             Icon(
                 imageVector = Icons.Default.SkipPrevious,
-                contentDescription = "Previous",
-                tint = if (hasPrevious || isPlaying) Color.White else MelodiaGrey,
+                contentDescription = stringResource(R.string.player_previous),
+                tint = if (hasPrevious || isPlaying) Color.White else colors.grey,
                 modifier = Modifier.size(36.dp)
             )
         }
@@ -388,7 +394,7 @@ private fun PlayerControls(
                 .size(72.dp)
                 .clip(CircleShape)
                 .background(
-                    if (hasError) MelodiaGrey else MelodiaPurple
+                    if (hasError) colors.grey else MelodiaPurple
                 ),
             contentAlignment = Alignment.Center
         ) {
@@ -406,7 +412,7 @@ private fun PlayerControls(
                 ) {
                     Icon(
                         imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        contentDescription = if (isPlaying) stringResource(R.string.player_pause) else stringResource(R.string.player_play),
                         tint = Color.White,
                         modifier = Modifier.size(40.dp)
                     )
@@ -424,8 +430,8 @@ private fun PlayerControls(
         ) {
             Icon(
                 imageVector = Icons.Default.SkipNext,
-                contentDescription = "Next",
-                tint = if (hasNext) Color.White else MelodiaGrey,
+                contentDescription = stringResource(R.string.player_next),
+                tint = if (hasNext) Color.White else colors.grey,
                 modifier = Modifier.size(36.dp)
             )
         }

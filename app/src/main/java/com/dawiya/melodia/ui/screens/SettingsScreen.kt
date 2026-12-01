@@ -21,9 +21,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dawiya.melodia.R
 import com.dawiya.melodia.ui.theme.*
 
 
@@ -32,10 +34,11 @@ fun SettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = melodiaColors
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(MelodiaBackground),
+            .background(colors.background),
         contentPadding = PaddingValues(bottom = 32.dp)
     ) {
         // Top Bar
@@ -51,14 +54,14 @@ fun SettingsScreen(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = Icons.Default.ArrowBackIosNew,
-                        contentDescription = "Kembali",
+                        contentDescription = stringResource(R.string.back),
                         tint = Color.White
                     )
                 }
                 Text(
-                    text = "Pengaturan",
+                    text = stringResource(R.string.settings_title),
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
-                    color = Color.White,
+                    color = colors.onBackground,
                     modifier = Modifier.padding(start = 8.dp)
                 )
             }
@@ -101,7 +104,7 @@ fun SettingsScreen(
                             color = Color.White
                         )
                         Text(
-                            text = "Versi 1.0.0",
+                            text = stringResource(R.string.app_version),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.75f)
                         )
@@ -112,14 +115,14 @@ fun SettingsScreen(
 
         // Section: Aplikasi
         item {
-            SettingsSectionLabel("Aplikasi")
+            SettingsSectionLabel(stringResource(R.string.settings_section_app))
         }
 
         item {
             SettingsItem(
                 icon = Icons.Default.MusicNote,
-                title = "Sumber Musik",
-                subtitle = "iTunes Search API (Apple)",
+                title = stringResource(R.string.settings_music_source),
+                subtitle = stringResource(R.string.settings_music_source_value),
                 onClick = {}
             )
         }
@@ -127,22 +130,22 @@ fun SettingsScreen(
         item {
             SettingsItem(
                 icon = Icons.Default.Info,
-                title = "Versi Aplikasi",
-                subtitle = "1.0.0 (Build 1)",
+                title = stringResource(R.string.settings_app_version),
+                subtitle = stringResource(R.string.app_version_build),
                 onClick = {}
             )
         }
 
         // Section: Tentang
         item {
-            SettingsSectionLabel("Tentang")
+            SettingsSectionLabel(stringResource(R.string.settings_section_about))
         }
 
         item {
             SettingsItem(
                 icon = Icons.Default.Code,
-                title = "API yang Digunakan",
-                subtitle = "iTunes Search API — tanpa API key, gratis",
+                title = stringResource(R.string.settings_api_used),
+                subtitle = stringResource(R.string.settings_api_used_value),
                 onClick = {}
             )
         }
@@ -150,8 +153,8 @@ fun SettingsScreen(
         item {
             SettingsItem(
                 icon = Icons.Default.Person,
-                title = "Pengembang",
-                subtitle = "Dibuat dengan Kotlin & Jetpack Compose",
+                title = stringResource(R.string.settings_developer),
+                subtitle = stringResource(R.string.settings_developer_value),
                 onClick = {}
             )
         }
@@ -159,8 +162,8 @@ fun SettingsScreen(
         item {
             SettingsItem(
                 icon = Icons.Default.Info,
-                title = "Tentang Melodia",
-                subtitle = "Aplikasi pemutar musik berbasis iTunes. Semua preview adalah sample 30 detik resmi dari Apple.",
+                title = stringResource(R.string.settings_about),
+                subtitle = stringResource(R.string.settings_about_value),
                 onClick = {}
             )
         }
@@ -169,9 +172,9 @@ fun SettingsScreen(
         item {
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "Melodia © 2024 · Dibuat dengan ❤ menggunakan Kotlin + Jetpack Compose",
+                text = stringResource(R.string.settings_footer),
                 style = MaterialTheme.typography.labelSmall,
-                color = MelodiaGrey,
+                color = colors.grey,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
@@ -198,6 +201,7 @@ private fun SettingsItem(
     subtitle: String,
     onClick: () -> Unit
 ) {
+    val colors = melodiaColors
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -209,7 +213,7 @@ private fun SettingsItem(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(MelodiaSurfaceVariant),
+                .background(colors.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -224,23 +228,23 @@ private fun SettingsItem(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = Color.White
+                color = colors.onSurface
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MelodiaSubtitle
+                color = colors.subtitle
             )
         }
         Icon(
             imageVector = Icons.Default.ArrowForwardIos,
             contentDescription = null,
-            tint = MelodiaGrey,
+            tint = colors.grey,
             modifier = Modifier.size(14.dp)
         )
     }
     HorizontalDivider(
         modifier = Modifier.padding(start = 68.dp),
-        color = MelodiaSurfaceVariant
+        color = colors.surfaceVariant
     )
 }

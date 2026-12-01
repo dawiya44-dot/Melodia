@@ -20,8 +20,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dawiya.melodia.R
 import com.dawiya.melodia.data.DummyData
 import com.dawiya.melodia.data.Playlist
 import com.dawiya.melodia.data.Song
@@ -42,6 +44,7 @@ fun DummyPlaylistDetailScreen(
     modifier: Modifier = Modifier
 ) {
     val playerState by playerViewModel.playerState.collectAsStateWithLifecycle()
+    val colors = melodiaColors
 
     // Ambil lagu sesuai playlist: rotasi dari DummyData.songs berdasarkan playlist.id
     val songs: List<Song> = remember(playlist.id) {
@@ -54,7 +57,7 @@ fun DummyPlaylistDetailScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(MelodiaBackground),
+            .background(colors.background),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
         // Header
@@ -67,7 +70,7 @@ fun DummyPlaylistDetailScreen(
                         Brush.verticalGradient(
                             colors = listOf(
                                 Color(playlist.colorHex).copy(alpha = 0.9f),
-                                MelodiaBackground
+                                colors.background
                             )
                         )
                     )
@@ -82,7 +85,7 @@ fun DummyPlaylistDetailScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowBackIosNew,
-                        contentDescription = "Kembali",
+                        contentDescription = stringResource(R.string.back),
                         tint = Color.White
                     )
                 }
@@ -120,7 +123,7 @@ fun DummyPlaylistDetailScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${songs.size} lagu",
+                        text = stringResource(R.string.library_songs_count, songs.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.6f)
                     )
@@ -135,12 +138,12 @@ fun DummyPlaylistDetailScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(8.dp),
-                color = MelodiaSurfaceVariant
+                color = colors.surfaceVariant
             ) {
                 Text(
-                    text = "ℹ️ Lagu pada playlist ini adalah data demo. Gunakan fitur Search untuk mencari dan memutar lagu dengan preview nyata dari iTunes.",
+                    text = stringResource(R.string.playlist_demo_info),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MelodiaSubtitle,
+                    color = colors.subtitle,
                     modifier = Modifier.padding(12.dp)
                 )
             }
@@ -208,14 +211,14 @@ fun DummyPlaylistDetailScreen(
                     Text(
                         text = song.title,
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (isCurrentSong) MelodiaPurple else Color.White,
+                        color = if (isCurrentSong) MelodiaPurple else colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = song.artist,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MelodiaSubtitle,
+                        color = colors.subtitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -223,7 +226,7 @@ fun DummyPlaylistDetailScreen(
                 Text(
                     text = song.duration,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MelodiaSubtitle
+                    color = colors.subtitle
                 )
             }
         }

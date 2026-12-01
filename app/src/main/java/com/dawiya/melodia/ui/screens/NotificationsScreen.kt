@@ -14,7 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.dawiya.melodia.R
 import com.dawiya.melodia.ui.theme.*
 
 @Composable
@@ -22,10 +24,11 @@ fun NotificationsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = melodiaColors
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MelodiaBackground)
+            .background(colors.background)
     ) {
         // Top Bar
         Row(
@@ -39,14 +42,14 @@ fun NotificationsScreen(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.Default.ArrowBackIosNew,
-                    contentDescription = "Kembali",
+                    contentDescription = stringResource(R.string.back),
                     tint = Color.White
                 )
             }
             Text(
-                text = "Notifikasi",
+                text = stringResource(R.string.notifications_title),
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
-                color = Color.White,
+                color = colors.onBackground,
                 modifier = Modifier.padding(start = 8.dp)
             )
         }
@@ -66,26 +69,26 @@ fun NotificationsScreen(
                     modifier = Modifier
                         .size(80.dp)
                         .clip(CircleShape)
-                        .background(MelodiaSurfaceVariant),
+                        .background(colors.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Notifications,
                         contentDescription = null,
-                        tint = MelodiaGrey,
+                        tint = colors.grey,
                         modifier = Modifier.size(40.dp)
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Belum ada notifikasi",
+                    text = stringResource(R.string.notifications_empty),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = colors.onSurface
                 )
                 Text(
-                    text = "Notifikasi tentang aktivitas aplikasi\nakan muncul di sini.",
+                    text = stringResource(R.string.notifications_empty_hint),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MelodiaSubtitle,
+                    color = colors.subtitle,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
             }
