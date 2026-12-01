@@ -2,8 +2,10 @@ package com.dawiya.melodia.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.MusicNote
@@ -20,6 +22,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,6 +41,8 @@ fun NowPlayingScreen(
     modifier: Modifier = Modifier
 ) {
     val state by playerViewModel.playerState.collectAsStateWithLifecycle()
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
     Box(
         modifier = modifier
@@ -52,67 +57,132 @@ fun NowPlayingScreen(
                 )
             )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 28.dp)
-                .padding(top = 48.dp, bottom = 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            NowPlayingTopBar(onBack = onBack)
-
-            Spacer(modifier = Modifier.weight(0.5f))
-
-            AlbumArtLarge(artworkUrl = state.currentSong?.artworkUrl100)
-
-            Spacer(modifier = Modifier.weight(0.6f))
-
-            SongInfo(state = state)
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            if (state.error != null) {
-                ErrorBanner(message = state.error!!)
-                Spacer(modifier = Modifier.height(12.dp))
+        if (isLandscape) {
+            // ── Landscape: album art kiri, info & kontrol kanan ───────────────
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+            ) {
+                NowPlayingTopBar(onBack = onBack, modifier = Modifier.padding(horizontal = 8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Album art — lebih kecil di landscape
+                    AlbumArtLarge(
+                        artworkUrl = state.currentSong?.artworkUrl100,
+                        size = 180
+                    )
+                    Spacer(modifier = Modifier.width(24.dp))
+                    // Info + kontrol di sisi kanan, scrollable
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        SongInfo(state = state)
+                        Spacer(modifier = Modifier.height(12.dp))
+                        if (state.error != null) {
+                            ErrorBanner(message = state.error!!)
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        PlayerProgress(
+                            positionMs = state.currentPositionMs,
+                            durationMs = state.durationMs,
+                            onSeek = { playerViewModel.seekTo(it) }
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        PlayerControls(
+                            isPlaying = state.isPlaying,
+                            isLoading = state.isLoading,
+                            hasError = state.error != null,
+                            hasPrevious = state.hasPrevious,
+                            hasNext = state.hasNext,
+                            onPlayPause = { playerViewModel.togglePlayPause() },
+                            onPrevious = { playerViewModel.playPrevious() },
+                            onNext = { playerViewModel.playNext() }
+                        )
+                        if (state.queue.size > 1) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "${state.queueIndex + 1} / ${state.queue.size}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MelodiaSubtitle,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
             }
+        } else {
+            // ── Portrait: layout vertikal ─────────────────────────────────────
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .padding(horizontal = 28.dp)
+                    .padding(bottom = 32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                NowPlayingTopBar(onBack = onBack)
 
-            PlayerProgress(
-                positionMs = state.currentPositionMs,
-                durationMs = state.durationMs,
-                onSeek = { playerViewModel.seekTo(it) }
-            )
+                Spacer(modifier = Modifier.weight(0.5f))
 
-            Spacer(modifier = Modifier.height(20.dp))
+                AlbumArtLarge(artworkUrl = state.currentSong?.artworkUrl100)
 
-            PlayerControls(
-                isPlaying = state.isPlaying,
-                isLoading = state.isLoading,
-                hasError = state.error != null,
-                hasPrevious = state.hasPrevious,
-                hasNext = state.hasNext,
-                onPlayPause = { playerViewModel.togglePlayPause() },
-                onPrevious = { playerViewModel.playPrevious() },
-                onNext = { playerViewModel.playNext() }
-            )
+                Spacer(modifier = Modifier.weight(0.6f))
 
-            Spacer(modifier = Modifier.weight(0.3f))
+                SongInfo(state = state)
 
-            if (state.queue.size > 1) {
-                Text(
-                    text = "${state.queueIndex + 1} / ${state.queue.size}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MelodiaSubtitle,
-                    textAlign = TextAlign.Center
+                Spacer(modifier = Modifier.height(20.dp))
+
+                if (state.error != null) {
+                    ErrorBanner(message = state.error!!)
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+
+                PlayerProgress(
+                    positionMs = state.currentPositionMs,
+                    durationMs = state.durationMs,
+                    onSeek = { playerViewModel.seekTo(it) }
                 )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                PlayerControls(
+                    isPlaying = state.isPlaying,
+                    isLoading = state.isLoading,
+                    hasError = state.error != null,
+                    hasPrevious = state.hasPrevious,
+                    hasNext = state.hasNext,
+                    onPlayPause = { playerViewModel.togglePlayPause() },
+                    onPrevious = { playerViewModel.playPrevious() },
+                    onNext = { playerViewModel.playNext() }
+                )
+
+                Spacer(modifier = Modifier.weight(0.3f))
+
+                if (state.queue.size > 1) {
+                    Text(
+                        text = "${state.queueIndex + 1} / ${state.queue.size}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MelodiaSubtitle,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun NowPlayingTopBar(onBack: () -> Unit) {
+private fun NowPlayingTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBack) {
@@ -141,7 +211,7 @@ private fun NowPlayingTopBar(onBack: () -> Unit) {
 }
 
 @Composable
-private fun AlbumArtLarge(artworkUrl: String?) {
+private fun AlbumArtLarge(artworkUrl: String?, size: Int = 300) {
     // Naikkan resolusi: ganti 100x100bb → 600x600bb
     val highResUrl = artworkUrl
         ?.replace("100x100bb", "600x600bb")
@@ -152,7 +222,7 @@ private fun AlbumArtLarge(artworkUrl: String?) {
 
     Box(
         modifier = Modifier
-            .size(300.dp)
+            .size(size.dp)
             .shadow(elevation = 32.dp, shape = RoundedCornerShape(20.dp), ambientColor = MelodiaPurple.copy(alpha = 0.4f))
             .clip(RoundedCornerShape(20.dp))
             .background(MelodiaSurfaceVariant),
