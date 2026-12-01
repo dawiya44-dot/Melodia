@@ -76,7 +76,8 @@ fun DummyPlaylistDetailScreen(
                 IconButton(
                     onClick = onBack,
                     modifier = Modifier
-                        .padding(top = 48.dp, start = 8.dp)
+                        .statusBarsPadding()
+                        .padding(top = 8.dp, start = 8.dp)
                         .align(Alignment.TopStart)
                 ) {
                     Icon(

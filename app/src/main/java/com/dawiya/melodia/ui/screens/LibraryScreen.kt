@@ -130,8 +130,9 @@ private fun LibraryHeader(onCreatePlaylist: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .statusBarsPadding()
             .padding(horizontal = 16.dp)
-            .padding(top = 56.dp, bottom = 16.dp),
+            .padding(top = 8.dp, bottom = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
