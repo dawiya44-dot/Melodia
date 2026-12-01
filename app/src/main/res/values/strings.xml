@@ -1,3 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App -->
     <string name="app_name">Melodia</string>
+    <string name="app_version">Versi 1.0.0</string>
+    <string name="app_version_build">1.0.0 (Build 1)</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">Selamat datang,</string>
+    <string name="home_user">Pengguna Melodia 👋</string>
+    <string name="home_playlist_for_you">Playlist Untukmu</string>
+    <string name="home_recommendations">Rekomendasi Untukmu</string>
+    <string name="home_all_songs">Semua Lagu</string>
+    <string name="home_loading">Memuat lagu…</string>
+    <string name="home_error_load">Tidak dapat memuat rekomendasi. Periksa koneksi internet.</string>
+    <string name="chip_all">Semua</string>
+    <string name="chip_music">Musik</string>
+    <string name="chip_artist">Artis</string>
+
+    <!-- Search Screen -->
+    <string name="search_title">Cari</string>
+    <string name="search_placeholder">Ketik nama lagu atau penyanyi…</string>
+    <string name="search_browse_categories">Jelajahi Kategori</string>
+    <string name="search_loading">Mencari lagu…</string>
+    <string name="search_results_count">%d lagu ditemukan</string>
+    <string name="search_empty_prefix">Tidak ada hasil untuk</string>
+    <string name="search_empty_hint">Coba kata kunci lain</string>
+    <string name="search_retry">Coba Lagi</string>
+    <string name="search_add_to_playlist">Tambah ke Playlist</string>
+    <string name="search_create_new_playlist">+ Buat Playlist Baru</string>
+    <string name="search_new_playlist_hint">Nama playlist baru…</string>
+    <string name="search_create_and_add">Buat &amp; Tambahkan</string>
+    <string name="search_cancel">Batal</string>
+
+    <!-- Library Screen -->
+    <string name="library_title">Koleksimu</string>
+    <string name="library_tab_playlist">Playlist</string>
+    <string name="library_tab_favorites">Favorit</string>
+    <string name="library_liked_songs">Lagu Favorit</string>
+    <string name="library_my_playlists">Playlist Saya</string>
+    <string name="library_empty_playlist">Belum ada playlist</string>
+    <string name="library_empty_playlist_hint">Tap + untuk membuat playlist baru</string>
+    <string name="library_playlist_label">Playlist</string>
+    <string name="library_delete_playlist">Hapus Playlist</string>
+    <string name="library_create_playlist">Buat Playlist Baru</string>
+    <string name="library_create_playlist_hint">Nama playlist…</string>
+    <string name="library_create">Buat</string>
+    <string name="library_favorites_title">Lagu Favoritmu</string>
+    <string name="library_songs_liked">%d lagu disukai</string>
+    <string name="library_songs_count">%d lagu</string>
+    <string name="library_empty_favorites">Belum ada lagu favorit</string>
+    <string name="library_empty_favorites_hint">Tap ♡ pada lagu hasil pencarian</string>
+
+    <!-- Now Playing -->
+    <string name="now_playing_label">NOW PLAYING</string>
+    <string name="now_playing_no_song">Tidak ada lagu</string>
+    <string name="now_playing_queue">%1$d / %2$d</string>
+
+    <!-- Player controls -->
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next">Next</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifikasi</string>
+    <string name="notifications_empty">Belum ada notifikasi</string>
+    <string name="notifications_empty_hint">Notifikasi tentang aktivitas aplikasi\nakan muncul di sini.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_section_app">Aplikasi</string>
+    <string name="settings_section_about">Tentang</string>
+    <string name="settings_music_source">Sumber Musik</string>
+    <string name="settings_music_source_value">iTunes Search API (Apple)</string>
+    <string name="settings_app_version">Versi Aplikasi</string>
+    <string name="settings_api_used">API yang Digunakan</string>
+    <string name="settings_api_used_value">iTunes Search API — tanpa API key, gratis</string>
+    <string name="settings_developer">Pengembang</string>
+    <string name="settings_developer_value">Dibuat dengan Kotlin &amp; Jetpack Compose</string>
+    <string name="settings_about">Tentang Melodia</string>
+    <string name="settings_about_value">Aplikasi pemutar musik berbasis iTunes. Semua preview adalah sample 30 detik resmi dari Apple.</string>
+    <string name="settings_footer">Melodia © 2024 · Dibuat dengan ❤ menggunakan Kotlin + Jetpack Compose</string>
+
+    <!-- Common -->
+    <string name="back">Kembali</string>
+    <string name="refresh">Refresh</string>
+    <string name="add_to_playlist">Tambah ke playlist</string>
+    <string name="toggle_favorite_add">Tambah ke favorit</string>
+    <string name="toggle_favorite_remove">Hapus dari favorit</string>
+    <string name="unknown_title">Unknown Title</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown">Unknown</string>
+    <string name="album_art">Album Art</string>
+    <string name="see_all">Lihat Semua</string>
+    <string name="song_fallback">Lagu</string>
+    <string name="notifications_icon">Notifikasi</string>
+    <string name="settings_icon">Pengaturan</string>
+    <string name="more_options">More options</string>
+    <string name="create_playlist_btn">Buat Playlist</string>
+
+    <!-- Playlist Detail -->
+    <string name="playlist_empty">Playlist masih kosong</string>
+    <string name="playlist_empty_hint">Tambahkan lagu dari hasil pencarian</string>
+    <string name="playlist_remove_song">Hapus dari playlist</string>
+    <string name="playlist_demo_info">ℹ️ Lagu pada playlist ini adalah data demo. Gunakan fitur Search untuk mencari dan memutar lagu dengan preview nyata dari iTunes.</string>
 </resources>

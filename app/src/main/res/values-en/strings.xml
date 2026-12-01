@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Melodia</string>
+    <string name="app_version">Version 1.0.0</string>
+    <string name="app_version_build">1.0.0 (Build 1)</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">Welcome,</string>
+    <string name="home_user">Melodia User 👋</string>
+    <string name="home_playlist_for_you">Playlists For You</string>
+    <string name="home_recommendations">Recommendations For You</string>
+    <string name="home_all_songs">All Songs</string>
+    <string name="home_loading">Loading songs…</string>
+    <string name="home_error_load">Could not load recommendations. Check your internet connection.</string>
+    <string name="chip_all">All</string>
+    <string name="chip_music">Music</string>
+    <string name="chip_artist">Artists</string>
+
+    <!-- Search Screen -->
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Type a song or artist name…</string>
+    <string name="search_browse_categories">Browse Categories</string>
+    <string name="search_loading">Searching…</string>
+    <string name="search_results_count">%d songs found</string>
+    <string name="search_empty_prefix">No results for</string>
+    <string name="search_empty_hint">Try a different keyword</string>
+    <string name="search_retry">Try Again</string>
+    <string name="search_add_to_playlist">Add to Playlist</string>
+    <string name="search_create_new_playlist">+ Create New Playlist</string>
+    <string name="search_new_playlist_hint">New playlist name…</string>
+    <string name="search_create_and_add">Create &amp; Add</string>
+    <string name="search_cancel">Cancel</string>
+
+    <!-- Library Screen -->
+    <string name="library_title">Your Library</string>
+    <string name="library_tab_playlist">Playlists</string>
+    <string name="library_tab_favorites">Favorites</string>
+    <string name="library_liked_songs">Liked Songs</string>
+    <string name="library_my_playlists">My Playlists</string>
+    <string name="library_empty_playlist">No playlists yet</string>
+    <string name="library_empty_playlist_hint">Tap + to create a new playlist</string>
+    <string name="library_playlist_label">Playlist</string>
+    <string name="library_delete_playlist">Delete Playlist</string>
+    <string name="library_create_playlist">Create New Playlist</string>
+    <string name="library_create_playlist_hint">Playlist name…</string>
+    <string name="library_create">Create</string>
+    <string name="library_favorites_title">Your Favorites</string>
+    <string name="library_songs_liked">%d songs liked</string>
+    <string name="library_songs_count">%d songs</string>
+    <string name="library_empty_favorites">No favorite songs yet</string>
+    <string name="library_empty_favorites_hint">Tap ♡ on a song from search results</string>
+
+    <!-- Now Playing -->
+    <string name="now_playing_label">NOW PLAYING</string>
+    <string name="now_playing_no_song">No song playing</string>
+    <string name="now_playing_queue">%1$d / %2$d</string>
+
+    <!-- Player controls -->
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next">Next</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">No notifications yet</string>
+    <string name="notifications_empty_hint">Notifications about app activity\nwill appear here.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_app">App</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_music_source">Music Source</string>
+    <string name="settings_music_source_value">iTunes Search API (Apple)</string>
+    <string name="settings_app_version">App Version</string>
+    <string name="settings_api_used">API Used</string>
+    <string name="settings_api_used_value">iTunes Search API — no API key required, free</string>
+    <string name="settings_developer">Developer</string>
+    <string name="settings_developer_value">Built with Kotlin &amp; Jetpack Compose</string>
+    <string name="settings_about">About Melodia</string>
+    <string name="settings_about_value">iTunes-based music player. All previews are official 30-second samples from Apple.</string>
+    <string name="settings_footer">Melodia © 2024 · Built with ❤ using Kotlin + Jetpack Compose</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="refresh">Refresh</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="toggle_favorite_add">Add to favorites</string>
+    <string name="toggle_favorite_remove">Remove from favorites</string>
+    <string name="unknown_title">Unknown Title</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown">Unknown</string>
+    <string name="album_art">Album Art</string>
+    <string name="see_all">See All</string>
+    <string name="song_fallback">Song</string>
+    <string name="notifications_icon">Notifications</string>
+    <string name="settings_icon">Settings</string>
+    <string name="more_options">More options</string>
+    <string name="create_playlist_btn">Create Playlist</string>
+
+    <!-- Playlist Detail -->
+    <string name="playlist_empty">Playlist is empty</string>
+    <string name="playlist_empty_hint">Add songs from search results</string>
+    <string name="playlist_remove_song">Remove from playlist</string>
+    <string name="playlist_demo_info">ℹ️ Songs in this playlist are demo data. Use Search to find and play songs with real iTunes previews.</string>
+</resources>
