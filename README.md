@@ -1,15 +1,15 @@
-# Melodia 🎵
+# Melodia ðŸŽµ
 
 Aplikasi pemutar musik Android berbasis **Kotlin** dan **Jetpack Compose**. Sumber musik dari **iTunes Search API** (preview 30 detik resmi dari Apple, tanpa API key).
 
 ## Fitur
 
-- **Home** — rekomendasi lagu, playlist pilihan, dan semua lagu dari iTunes API
-- **Search** — pencarian lagu/artis realtime + jelajah kategori
-- **Library** — kelola playlist dan lagu favorit (tersimpan lokal via Room)
-- **Player** — Now Playing dengan queue, seek, play/pause, next/previous
-- **Mini Player** — kontrol cepat dari bottom bar
-- **Responsif** — layout adaptif portrait/landscape (NavigationRail di landscape)
+- **Home** â€” rekomendasi lagu, playlist pilihan, dan semua lagu dari iTunes API
+- **Search** â€” pencarian lagu/artis realtime + jelajah kategori
+- **Library** â€” kelola playlist dan lagu favorit (tersimpan lokal via Room)
+- **Player** â€” Now Playing dengan queue, seek, play/pause, next/previous
+- **Mini Player** â€” kontrol cepat dari bottom bar
+- **Responsif** â€” layout adaptif portrait/landscape (NavigationRail di landscape)
 
 ## Teknologi
 
@@ -25,14 +25,14 @@ Aplikasi pemutar musik Android berbasis **Kotlin** dan **Jetpack Compose**. Sumb
 
 ```
 app/src/main/java/com/dawiya/melodia/
-├── data/          # model, dummy, local (Room), remote (Retrofit), repository
-├── player/        # PlayerViewModel (state playback)
-└── ui/
-    ├── components/  # komponen reusable (MiniPlayer, card, dll)
-    ├── navigation/  # Scaffold + bottom nav / navigation rail
-    ├── screens/     # Home, Search, Library, NowPlaying, dll
-    ├── theme/       # warna, tipografi, tema
-    └── viewmodel/    # Home, Search, Library ViewModel
+â”œâ”€â”€ data/          # model, dummy, local (Room), remote (Retrofit), repository
+â”œâ”€â”€ player/        # PlayerViewModel (state playback)
+â””â”€â”€ ui/
+    â”œâ”€â”€ components/  # komponen reusable (MiniPlayer, card, dll)
+    â”œâ”€â”€ navigation/  # Scaffold + bottom nav / navigation rail
+    â”œâ”€â”€ screens/     # Home, Search, Library, NowPlaying, dll
+    â”œâ”€â”€ theme/       # warna, tipografi, tema
+    â””â”€â”€ viewmodel/    # Home, Search, Library ViewModel
 ```
 
 ## Build
@@ -46,3 +46,9 @@ Buka di Android Studio, atau via CLI:
 ## Catatan
 
 Semua preview lagu adalah sample 30 detik resmi dari Apple iTunes Search API.
+
+## Responsivitas
+
+- Portrait: NavigationBar di bawah + MiniPlayer
+- Landscape: NavigationRail di sisi kiri, header compact, grid 3 kolom
+- Status bar pakai WindowInsets (statusBarsPadding), bukan padding hardcoded
