@@ -13,14 +13,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.dawiya.melodia.R
 import com.dawiya.melodia.player.PlayerViewModel
 import com.dawiya.melodia.ui.theme.*
 
@@ -31,46 +31,42 @@ fun MiniPlayer(
     modifier: Modifier = Modifier
 ) {
     val state by playerViewModel.playerState.collectAsStateWithLifecycle()
+    val colors = melodiaColors
 
-    // Jangan tampilkan kalau belum ada lagu yang dipilih
     val song = state.currentSong ?: return
 
     Column(modifier = modifier) {
-        // Progress thin line di atas mini player
         val progress = if (state.durationMs > 0)
             state.currentPositionMs.toFloat() / state.durationMs.toFloat()
         else 0f
 
         LinearProgressIndicator(
             progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(2.dp),
+            modifier = Modifier.fillMaxWidth().height(2.dp),
             color = MelodiaPurple,
-            trackColor = MelodiaGrey.copy(alpha = 0.4f)
+            trackColor = colors.grey.copy(alpha = 0.4f)
         )
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MelodiaNavBackground)
+                .background(colors.navBackground)
                 .clickable { onExpand() }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Album Art thumbnail
             Box(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(MelodiaSurfaceVariant),
+                    .background(colors.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 val artUrl = song.artworkUrl100
                 if (!artUrl.isNullOrBlank()) {
                     AsyncImage(
                         model = artUrl,
-                        contentDescription = "Album Art",
+                        contentDescription = stringResource(R.string.album_art),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -78,7 +74,7 @@ fun MiniPlayer(
                     Icon(
                         imageVector = Icons.Default.MusicNote,
                         contentDescription = null,
-                        tint = MelodiaSubtitle,
+                        tint = colors.subtitle,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -86,30 +82,24 @@ fun MiniPlayer(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Song info
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = song.trackName ?: "Unknown Title",
+                    text = song.trackName ?: stringResource(R.string.unknown_title),
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = Color.White,
+                    color = colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = song.artistName ?: "Unknown Artist",
+                    text = song.artistName ?: stringResource(R.string.unknown_artist),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MelodiaSubtitle,
+                    color = colors.subtitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
 
-            // Play/Pause button
-            IconButton(
-                onClick = { playerViewModel.togglePlayPause() }
-            ) {
+            IconButton(onClick = { playerViewModel.togglePlayPause() }) {
                 if (state.isLoading) {
                     CircularProgressIndicator(
                         color = MelodiaPurple,
@@ -120,7 +110,7 @@ fun MiniPlayer(
                     Icon(
                         imageVector = if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                         contentDescription = if (state.isPlaying) "Pause" else "Play",
-                        tint = Color.White,
+                        tint = colors.onSurface,
                         modifier = Modifier.size(28.dp)
                     )
                 }

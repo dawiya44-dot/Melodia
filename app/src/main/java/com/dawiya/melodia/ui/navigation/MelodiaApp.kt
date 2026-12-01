@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -42,41 +41,28 @@ fun MelodiaApp() {
 
     val playerViewModel: PlayerViewModel = viewModel()
     val libraryViewModel: LibraryViewModel = viewModel()
+    val colors = melodiaColors
 
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     when {
-        showNowPlaying -> {
-            NowPlayingScreen(
-                playerViewModel = playerViewModel,
-                onBack = { showNowPlaying = false }
-            )
-        }
-        showNotifications -> {
-            NotificationsScreen(onBack = { showNotifications = false })
-        }
-        showSettings -> {
-            SettingsScreen(onBack = { showSettings = false })
-        }
-        currentPlaylist != null -> {
-            PlaylistDetailScreen(
-                playlist = currentPlaylist!!,
-                libraryViewModel = libraryViewModel,
-                playerViewModel = playerViewModel,
-                onBack = { currentPlaylist = null }
-            )
-        }
-        currentDummyPlaylist != null -> {
-            DummyPlaylistDetailScreen(
-                playlist = currentDummyPlaylist!!,
-                playerViewModel = playerViewModel,
-                onBack = { currentDummyPlaylist = null }
-            )
-        }
+        showNowPlaying -> NowPlayingScreen(playerViewModel = playerViewModel, onBack = { showNowPlaying = false })
+        showNotifications -> NotificationsScreen(onBack = { showNotifications = false })
+        showSettings -> SettingsScreen(onBack = { showSettings = false })
+        currentPlaylist != null -> PlaylistDetailScreen(
+            playlist = currentPlaylist!!,
+            libraryViewModel = libraryViewModel,
+            playerViewModel = playerViewModel,
+            onBack = { currentPlaylist = null }
+        )
+        currentDummyPlaylist != null -> DummyPlaylistDetailScreen(
+            playlist = currentDummyPlaylist!!,
+            playerViewModel = playerViewModel,
+            onBack = { currentDummyPlaylist = null }
+        )
         else -> {
             if (isLandscape) {
-                // ── Landscape: NavigationRail di kiri ─────────────────────────
                 Row(modifier = Modifier.fillMaxSize()) {
                     MelodiaNavigationRail(
                         currentDestination = currentDestination,
@@ -103,9 +89,8 @@ fun MelodiaApp() {
                     }
                 }
             } else {
-                // ── Portrait: NavigationBar di bawah ──────────────────────────
                 Scaffold(
-                    containerColor = MelodiaBackground,
+                    containerColor = colors.background,
                     bottomBar = {
                         Column {
                             MiniPlayer(
@@ -157,10 +142,7 @@ private fun MainContent(
     when (currentDestination) {
         BottomNavDestination.Home -> HomeScreen(
             modifier = modifier.fillMaxSize(),
-            onSongClick = { song ->
-                playerViewModel.playSong(song)
-                showNowPlaying()
-            },
+            onSongClick = { song -> playerViewModel.playSong(song); showNowPlaying() },
             onPlaylistClick = { playlist -> openDummyPlaylist(playlist) },
             onNotificationClick = showNotifications,
             onSettingsClick = showSettings
@@ -185,8 +167,9 @@ fun MelodiaBottomNavBar(
     currentDestination: BottomNavDestination,
     onDestinationChanged: (BottomNavDestination) -> Unit
 ) {
+    val colors = melodiaColors
     NavigationBar(
-        containerColor = MelodiaNavBackground,
+        containerColor = colors.navBackground,
         tonalElevation = 0.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -201,17 +184,12 @@ fun MelodiaBottomNavBar(
                         contentDescription = destination.label
                     )
                 },
-                label = {
-                    Text(
-                        text = destination.label,
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                },
+                label = { Text(text = destination.label, style = MaterialTheme.typography.labelSmall) },
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color.White,
-                    selectedTextColor = Color.White,
-                    unselectedIconColor = MelodiaSubtitle,
-                    unselectedTextColor = MelodiaSubtitle,
+                    selectedIconColor = colors.onSurface,
+                    selectedTextColor = colors.onSurface,
+                    unselectedIconColor = colors.subtitle,
+                    unselectedTextColor = colors.subtitle,
                     indicatorColor = MelodiaPurple.copy(alpha = 0.3f)
                 )
             )
@@ -224,8 +202,9 @@ fun MelodiaNavigationRail(
     currentDestination: BottomNavDestination,
     onDestinationChanged: (BottomNavDestination) -> Unit
 ) {
+    val colors = melodiaColors
     NavigationRail(
-        containerColor = MelodiaNavBackground,
+        containerColor = colors.navBackground,
         contentColor = MelodiaPurple
     ) {
         bottomNavItems.forEach { destination ->
@@ -239,17 +218,12 @@ fun MelodiaNavigationRail(
                         contentDescription = destination.label
                     )
                 },
-                label = {
-                    Text(
-                        text = destination.label,
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                },
+                label = { Text(text = destination.label, style = MaterialTheme.typography.labelSmall) },
                 colors = NavigationRailItemDefaults.colors(
-                    selectedIconColor = Color.White,
-                    selectedTextColor = Color.White,
-                    unselectedIconColor = MelodiaSubtitle,
-                    unselectedTextColor = MelodiaSubtitle,
+                    selectedIconColor = colors.onSurface,
+                    selectedTextColor = colors.onSurface,
+                    unselectedIconColor = colors.subtitle,
+                    unselectedTextColor = colors.subtitle,
                     indicatorColor = MelodiaPurple.copy(alpha = 0.3f)
                 )
             )
