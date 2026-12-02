@@ -1,4 +1,4 @@
-﻿# Melodia ðŸŽµ
+# Melodia ðŸŽµ
 
 Aplikasi pemutar musik Android berbasis **Kotlin** dan **Jetpack Compose**. Sumber musik dari **iTunes Search API** (preview 30 detik resmi dari Apple, tanpa API key).
 
