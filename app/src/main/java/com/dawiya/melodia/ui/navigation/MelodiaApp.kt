@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dawiya.melodia.data.Playlist
@@ -181,10 +182,10 @@ fun MelodiaBottomNavBar(
                 icon = {
                     Icon(
                         imageVector = if (isSelected) destination.selectedIcon else destination.unselectedIcon,
-                        contentDescription = destination.label
+                        contentDescription = stringResource(destination.labelResId)
                     )
                 },
-                label = { Text(text = destination.label, style = MaterialTheme.typography.labelSmall) },
+                label = { Text(text = stringResource(destination.labelResId), style = MaterialTheme.typography.labelSmall) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = colors.onSurface,
                     selectedTextColor = colors.onSurface,
@@ -215,10 +216,10 @@ fun MelodiaNavigationRail(
                 icon = {
                     Icon(
                         imageVector = if (isSelected) destination.selectedIcon else destination.unselectedIcon,
-                        contentDescription = destination.label
+                        contentDescription = stringResource(destination.labelResId)
                     )
                 },
-                label = { Text(text = destination.label, style = MaterialTheme.typography.labelSmall) },
+                label = { Text(text = stringResource(destination.labelResId), style = MaterialTheme.typography.labelSmall) },
                 colors = NavigationRailItemDefaults.colors(
                     selectedIconColor = colors.onSurface,
                     selectedTextColor = colors.onSurface,
