@@ -109,7 +109,7 @@ fun MiniPlayer(
                 } else {
                     Icon(
                         imageVector = if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (state.isPlaying) "Pause" else "Play",
+                        contentDescription = if (state.isPlaying) stringResource(R.string.player_pause) else stringResource(R.string.player_play),
                         tint = colors.onSurface,
                         modifier = Modifier.size(28.dp)
                     )
