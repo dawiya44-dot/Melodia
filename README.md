@@ -2,6 +2,20 @@
 
 Aplikasi pemutar musik Android berbasis **Kotlin** dan **Jetpack Compose**. Sumber musik dari **iTunes Search API** (preview 30 detik resmi dari Apple, tanpa API key).
 
+## Screenshots
+
+| Home | Search | Library |
+|:---:|:---:|:---:|
+| ![Home](screenshots/home.png) | ![Search](screenshots/search.png) | ![Library](screenshots/library.png) |
+
+| Now Playing | Playlist Detail | Settings |
+|:---:|:---:|:---:|
+| ![Now Playing](screenshots/now_playing.png) | ![Playlist](screenshots/playlist_detail.png) | ![Settings](screenshots/settings.png) |
+
+| Home (Light) | Search (Light) | Landscape |
+|:---:|:---:|:---:|
+| ![Home Light](screenshots/home_light.png) | ![Search Light](screenshots/search_light.png) | ![Landscape](screenshots/landscape.png) |
+
 ## Fitur
 
 - **Home** â€” rekomendasi lagu, playlist pilihan, dan semua lagu dari iTunes API
