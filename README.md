@@ -90,3 +90,4 @@ Semua preview lagu adalah sample 30 detik resmi dari Apple iTunes Search API.
 ## Lisensi
 
 Project ini dibuat untuk keperluan pembelajaran. Semua data musik berasal dari iTunes Search API milik Apple.
+
