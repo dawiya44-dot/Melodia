@@ -61,6 +61,24 @@ Buka di Android Studio, atau via CLI:
 
 Semua preview lagu adalah sample 30 detik resmi dari Apple iTunes Search API.
 
+## Multi Bahasa
+
+Aplikasi mendukung **Bahasa Indonesia** dan **English** secara otomatis mengikuti bahasa perangkat.
+
+| Bahasa perangkat | Tampilan aplikasi |
+|---|---|
+| Bahasa Indonesia | Semua teks tampil dalam Bahasa Indonesia |
+| English | Semua teks tampil dalam Bahasa Inggris |
+| Bahasa lain | Fallback ke Bahasa Indonesia (default) |
+
+Cara ganti bahasa: **Pengaturan HP → Bahasa & Input → Bahasa → pilih English / Indonesia**
+
+Implementasi menggunakan Android `string resources`:
+- `res/values/strings.xml` — Bahasa Indonesia (default)
+- `res/values-en/strings.xml` — English
+
+Semua teks UI menggunakan `stringResource(R.string.xxx)` sehingga Android secara otomatis memilih bahasa yang sesuai tanpa perlu restart aplikasi.
+
 ## Responsivitas
 
 - Portrait: NavigationBar di bawah + MiniPlayer
