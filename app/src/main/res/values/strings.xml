@@ -84,6 +84,9 @@
 
     <!-- Common -->
     <string name="back">Kembali</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_search">Cari</string>
+    <string name="nav_library">Koleksi</string>
     <string name="refresh">Refresh</string>
     <string name="add_to_playlist">Tambah ke playlist</string>
     <string name="toggle_favorite_add">Tambah ke favorit</string>

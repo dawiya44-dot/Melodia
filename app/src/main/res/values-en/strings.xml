@@ -84,6 +84,9 @@
 
     <!-- Common -->
     <string name="back">Back</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
     <string name="refresh">Refresh</string>
     <string name="add_to_playlist">Add to playlist</string>
     <string name="toggle_favorite_add">Add to favorites</string>
